@@ -1,0 +1,13 @@
+{
+  "type": "tutorial_mod:smelt_items",
+  "conditions": [
+    {
+      "condition": "minecraft:match_tool",
+      "predicate": {
+        "items": [
+          "tutorial_mod:pickaxe_axe_item"
+        ]
+      }
+    }
+  ]
+}

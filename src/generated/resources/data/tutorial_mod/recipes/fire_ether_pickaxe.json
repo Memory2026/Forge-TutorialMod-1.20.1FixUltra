@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": {
+      "item": "minecraft:redstone"
+    },
+    "K": {
+      "item": "minecraft:magma_block"
+    },
+    "L": {
+      "item": "minecraft:blaze_rod"
+    },
+    "S": {
+      "item": "minecraft:obsidian"
+    },
+    "Y": {
+      "item": "minecraft:lava_bucket"
+    }
+  },
+  "pattern": [
+    "KYK",
+    "HLH",
+    "SLS"
+  ],
+  "result": {
+    "item": "tutorial_mod:fire_ether_pickaxe"
+  },
+  "show_notification": true
+}

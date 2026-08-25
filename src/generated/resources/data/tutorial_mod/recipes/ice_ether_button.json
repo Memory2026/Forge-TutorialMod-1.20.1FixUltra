@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "tutorial_mod:ice_ether"
+    }
+  },
+  "pattern": [
+    "   ",
+    " E ",
+    "   "
+  ],
+  "result": {
+    "count": 4,
+    "item": "tutorial_mod:ice_ether_button"
+  },
+  "show_notification": true
+}

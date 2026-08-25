@@ -1,0 +1,4 @@
+// 1.20.1	2026-02-09T16:07:32.915674	Global Loot Modifiers : tutorial_mod
+e4b265aac5524b892d005b5ac09ef7e56e2e3d82 data/forge/loot_modifiers/global_loot_modifiers.json
+69b17ee62fdcfa0976f2927e61ce59051b274714 data/tutorial_mod/loot_modifiers/smelt_from_fire_ether_pickaxe.json
+badaf33fde951b814c55d643eacf5ebdd575128a data/tutorial_mod/loot_modifiers/smelt_from_pickaxe_axe_item.json

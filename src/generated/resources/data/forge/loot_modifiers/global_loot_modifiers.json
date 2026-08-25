@@ -1,0 +1,7 @@
+{
+  "entries": [
+    "tutorial_mod:smelt_from_pickaxe_axe_item",
+    "tutorial_mod:smelt_from_fire_ether_pickaxe"
+  ],
+  "replace": false
+}

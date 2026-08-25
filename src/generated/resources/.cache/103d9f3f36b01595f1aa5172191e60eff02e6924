@@ -1,0 +1,7 @@
+// 1.20.1	2026-02-09T16:43:53.500263	Registries
+5d6487486e1709f1f182b7cbf19daf23474ea57e data/tutorial_mod/forge/biome_modifier/add_anthracite_ore.json
+d5470986f89960dac957b3fcba83d9e611b92153 data/tutorial_mod/forge/biome_modifier/add_ice_ether_ore.json
+0cc870bc56b6d1188cdc3ff031bf374677a6d345 data/tutorial_mod/worldgen/configured_feature/anthracite_ore.json
+5a6e04c179841cb06c7f893da1a2263058bb8a80 data/tutorial_mod/worldgen/configured_feature/ice_ether_ore.json
+66c2a27b8fd4da56b632ff0d3e6148d1cfbfd46e data/tutorial_mod/worldgen/placed_feature/anthracite_ore_placed.json
+e9370a4174642abaa204b3665e2b2172d6b672bb data/tutorial_mod/worldgen/placed_feature/ice_ether_ore_placed.json

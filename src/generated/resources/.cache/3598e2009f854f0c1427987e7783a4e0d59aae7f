@@ -1,0 +1,8 @@
+// 1.20.1	2026-02-09T16:58:47.581762	Tags for minecraft:block mod id tutorial_mod
+f3e660e89a1134f382a8b3f42bce0dc91d88fe6d data/forge/tags/blocks/tools/pickaxe_axe_mineable.json
+f18eed9602334b4dbf27e466d682d3fbaeed8697 data/minecraft/tags/blocks/fence_gates.json
+4a397b9d573a53d13c9ca92937e176808741c244 data/minecraft/tags/blocks/fences.json
+0297e3a8fc142c37069c17a0809f1eae680d7266 data/minecraft/tags/blocks/mineable/pickaxe.json
+f2b957a85057a49377a6f120b6f15c649ade7590 data/minecraft/tags/blocks/needs_iron_tool.json
+ad0667564444eb02388a6795f3a4f47c32374740 data/minecraft/tags/blocks/walls.json
+164000ea293babf4eb11cd70201b6c36a8d3539d data/tutorial_mod/tags/blocks/ore_tags.json

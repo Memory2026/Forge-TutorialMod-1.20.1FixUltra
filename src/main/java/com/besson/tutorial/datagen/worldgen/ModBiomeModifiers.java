@@ -36,6 +36,6 @@ public class ModBiomeModifiers {
 
     private static ResourceKey<BiomeModifier> registerKey(String name) {
         // 修正：使用 ForgeRegistries.Keys.BIOME_MODIFIERS
-        return ResourceKey.create(ForgeRegistries.Keys.BIOME_MODIFIERS, new ResourceLocation(TutorialMod.MOD_ID, name));
+        return ResourceKey.create(ForgeRegistries.Keys.BIOME_MODIFIERS, ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, name));
     }
 }

@@ -2,26 +2,20 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "H": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "R": {
       "item": "minecraft:redstone"
     },
-    "K": {
-      "item": "minecraft:magma_block"
-    },
-    "L": {
-      "item": "minecraft:blaze_rod"
-    },
     "S": {
-      "item": "minecraft:obsidian"
-    },
-    "Y": {
-      "item": "minecraft:lava_bucket"
+      "item": "minecraft:stick"
     }
   },
   "pattern": [
-    "KYK",
-    "HLH",
-    "SLS"
+    "RDR",
+    " S ",
+    " S "
   ],
   "result": {
     "item": "tutorial_mod:fire_ether_pickaxe"

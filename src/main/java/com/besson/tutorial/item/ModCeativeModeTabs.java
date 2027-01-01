@@ -51,16 +51,26 @@ public class ModCeativeModeTabs {
 
                         pOutput.accept(ModItems.PICKAXE_AXE_ITEM.get());
 
+                        pOutput.accept(ModItems.ICE_ETHER_UPGRADE_SMITHING_TEMPLATE.get());
+                        pOutput.accept(ModItems.FIRE_ETHER_UPGRADE_SMITHING_TEMPLATE.get());
+
                         pOutput.accept(ModItems.ICE_ETHER_HELMET.get());
                         pOutput.accept(ModItems.ICE_ETHER_CHESTPLATE.get());
                         pOutput.accept(ModItems.ICE_ETHER_LEGGINGS.get());
                         pOutput.accept(ModItems.ICE_ETHER_BOOTS.get());
+
+                        pOutput.accept(ModItems.FIRE_ETHER.get());
+                        pOutput.accept(ModItems.FIRE_ETHER_HELMET.get());
+                        pOutput.accept(ModItems.FIRE_ETHER_CHESTPLATE.get());
+                        pOutput.accept(ModItems.FIRE_ETHER_LEGGINGS.get());
+                        pOutput.accept(ModItems.FIRE_ETHER_BOOTS.get());
+                        pOutput.accept(ModBlocks.MAGMA_BLOCK.get());
                     }).build());
 
     public static final RegistryObject<CreativeModeTab> MATERIAL =
             CREATIVE_MODE_TABS.register("material", () -> CreativeModeTab.builder()
                     .icon(() -> new ItemStack(ModItems.CARDBOARD.get()))
-                    .title(Component.translatable("itemGroup.materal"))
+                    .title(Component.translatable("itemGroup.material"))
                     .displayItems((pParameters, pOutput) -> {
                         pOutput.accept(ModItems.CARDBOARD.get());
                         pOutput.accept(Items.DIAMOND);

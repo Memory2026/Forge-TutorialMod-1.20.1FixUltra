@@ -44,6 +44,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         blockItem(ModBlocks.ICE_ETHER_TRAPDOOR, "_bottom");
 
         simpleBlockWithItem(ModBlocks.ANTHRACITE_ORE.get(), cubeAll(ModBlocks.ANTHRACITE_ORE.get()));
+
+        // 岩浆块直接引用原版岩浆贴图（项目中没有单独的 magma_block 贴图）
+        simpleBlockWithItem(ModBlocks.MAGMA_BLOCK.get(), models().cubeAll("magma_block", mcLoc("block/magma")));
     }
 
     // 修复：处理一个参数的情况

@@ -1,7 +1,6 @@
 package com.besson.tutorial.item.custom;
 
 import com.besson.tutorial.tag.ModBlockTags;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -9,7 +8,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class ProspectorItem extends Item {
@@ -23,9 +21,15 @@ public class ProspectorItem extends Item {
         Player player = pContext.getPlayer();
         Level level = pContext.getLevel();
 
+        if (player == null) {
+            return super.useOn(pContext);
+        }
+
         if (!level.isClientSide()) {
             boolean found = false;
-            if (!Screen.hasShiftDown()) {
+            // 服务端没有客户端的键盘状态，改用玩家同步过来的潜行状态
+            if (!player.isShiftKeyDown()) {
+                search:
                 for (int i = 0; i <= blockPos.getY() + 64; i++) {
                     for (int j = 0; j <= 5; j++) {
                         for (int k = 0; k < 5; k++) {
@@ -36,7 +40,7 @@ public class ProspectorItem extends Item {
                             if (isCorrectBlock(blockState)) {
                                 player.sendSystemMessage(Component.literal("Found" + name + " ! "));
                                 found = true;
-                                break;
+                                break search;
                             }
                         }
                     }

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "E": {
+      "item": "tutorial_mod:ice_ether_block"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "pattern": [
+    "GDG",
+    "DED",
+    "GDG"
+  ],
+  "result": {
+    "item": "tutorial_mod:ice_ether_upgrade_smithing_template"
+  },
+  "show_notification": true
+}

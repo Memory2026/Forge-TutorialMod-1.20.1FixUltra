@@ -84,6 +84,11 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops(),
                     UniformInt.of(0, 2))); // 掉落 0-2 点经验
 
+    public static final RegistryObject<Block> MAGMA_BLOCK = registerBlock("magma_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .strength(3.0F, 3.0F)
+                    .requiresCorrectToolForDrops()));
+
 
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);

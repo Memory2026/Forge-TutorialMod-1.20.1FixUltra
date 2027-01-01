@@ -23,6 +23,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
 
         add(ModBlocks.ANTHRACITE_ORE.get(), "Anthracite Ore");
         add(ModItems.ANTHRACITE.get(), "Anthracite");
+        add(ModBlocks.MAGMA_BLOCK.get(), "Magma Block");
 
         add(ModItems.PROSPECTOR.get(), "Prospector");
 
@@ -40,6 +41,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModBlocks.ICE_ETHER_DOOR.get(), "Ice Ether Door");
         add(ModBlocks.ICE_ETHER_TRAPDOOR.get(), "Ice Ether Trapdoor");
 
+        add(ModItems.FIRE_ETHER.get(), "Fire Ether");
         add(ModItems.FIRE_ETHER_HOE.get(), "Fire Ether Hoe");
         add(ModItems.FIRE_ETHER_AXE.get(), "Fire Ether Axe");
         add(ModItems.FIRE_ETHER_PICKAXE.get(), "Fire Ether Pickaxe");
@@ -48,10 +50,38 @@ public class ModEnUsLangProvider extends LanguageProvider {
 
         add(ModItems.PICKAXE_AXE_ITEM.get(), "Pickaxe Axe");
 
+        add(ModItems.ICE_ETHER_UPGRADE_SMITHING_TEMPLATE.get(), "Ice Ether Upgrade Smithing Template");
+        add(ModItems.FIRE_ETHER_UPGRADE_SMITHING_TEMPLATE.get(), "Fire Ether Upgrade Smithing Template");
+
         add(ModItems.ICE_ETHER_HELMET.get(), "Ice Ether Helmet");
         add(ModItems.ICE_ETHER_CHESTPLATE.get(), "Ice Ether Chestplate");
         add(ModItems.ICE_ETHER_LEGGINGS.get(), "Ice Ether Leggings");
         add(ModItems.ICE_ETHER_BOOTS.get(), "Ice Ether Boots");
+
+        add(ModItems.FIRE_ETHER_HELMET.get(), "Fire Ether Helmet");
+        add(ModItems.FIRE_ETHER_CHESTPLATE.get(), "Fire Ether Chestplate");
+        add(ModItems.FIRE_ETHER_LEGGINGS.get(), "Fire Ether Leggings");
+        add(ModItems.FIRE_ETHER_BOOTS.get(), "Fire Ether Boots");
+
+        add("item.tutorial_mod.smithing_template.ice_ether.applies_to", "Diamond Armor");
+        add("item.tutorial_mod.smithing_template.ice_ether.ingredients", "Ice Ether");
+        add("item.tutorial_mod.smithing_template.ice_ether.upgrade", "Ice Ether Upgrade");
+        add("item.tutorial_mod.smithing_template.ice_ether.base_slot_description", "Add diamond armor");
+        add("item.tutorial_mod.smithing_template.ice_ether.additions_slot_description", "Add Ice Ether");
+        add("item.tutorial_mod.smithing_template.fire_ether.applies_to", "Ice Ether Armor");
+        add("item.tutorial_mod.smithing_template.fire_ether.ingredients", "Fire Ether");
+        add("item.tutorial_mod.smithing_template.fire_ether.upgrade", "Fire Ether Upgrade");
+        add("item.tutorial_mod.smithing_template.fire_ether.base_slot_description", "Add Ice Ether armor");
+        add("item.tutorial_mod.smithing_template.fire_ether.additions_slot_description", "Add Fire Ether");
+
+        add("tooltip.tutorial.fire_ether_axe", "Hold §6§n§l§oSHIFT§r§r§r§r for more info!");
+        add("tooltip.tutorial.fire_ether_axe.shift", "This tool can be used as both an axe and a pickaxe");
+        add("tooltip.tutorial.fire_ether_hoe", "Hold §6§n§l§oSHIFT§r§r§r§r for more info!");
+        add("tooltip.tutorial.fire_ether_hoe.shift", "This tool can be used as both a hoe and a pickaxe");
+        add("tooltip.tutorial.fire_ether_pickaxe", "Hold §6§n§l§oSHIFT§r§r§r§r for more info!");
+        add("tooltip.tutorial.fire_ether_pickaxe.shift", "This tool can be used as both a pickaxe and an axe");
+        add("tooltip.tutorial.fire_ether_shovel", "Hold §6§n§l§oSHIFT§r§r§r§r for more info!");
+        add("tooltip.tutorial.fire_ether_shovel.shift", "This tool can mine all blocks");
 
         add("tooltip.tutorial.pickaxe_axe.shift", "This is a item that can be used as a pickaxe and an axe");
         add("tooltip.tutorial.pickaxe_axe", "Hold §6§n§l§oSHIFT§r§r§r§r for more info!");

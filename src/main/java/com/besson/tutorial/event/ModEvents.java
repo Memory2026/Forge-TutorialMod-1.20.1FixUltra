@@ -2,9 +2,12 @@ package com.besson.tutorial.event;
 
 import com.besson.tutorial.TutorialMod;
 import com.besson.tutorial.item.ModItems;
+
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.LootingLevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -19,8 +22,8 @@ public class ModEvents {
             // 获取攻击者手中的物品
             ItemStack heldItem = attacker.getMainHandItem();
 
-            // 2. 检查手中拿的是不是你的自定义工具（剑或全能工具）
-            if (heldItem.is(ModItems.FIRE_ETHER_SWORD.get()) || heldItem.is(ModItems.PICKAXE_AXE_ITEM.get())) {
+            // 2. 检查手中拿的是不是你的自定义工具（剑、镐、锹、斧、全能工具）
+            if (isFireEtherTool(heldItem)) {
 
                 LivingEntity target = event.getEntity();
 
@@ -28,11 +31,38 @@ public class ModEvents {
                 // 如果是在服务端，设置 5 秒燃烧
                 if (!attacker.level().isClientSide()) {
                     target.setSecondsOnFire(5);
-
-                    // 可选：如果你想让火更猛一点，可以手动加一点点额外火焰伤害
-                    // target.hurt(attacker.damageSources().onFire(), 1.0f);
                 }
             }
         }
+    }
+
+    /**
+     * 掉落表事件：使用火焰以太工具击杀生物时，额外增加 1 点抢夺等级（掉落物增加）。
+     * 主手或副手持有火焰以太系列工具均可触发。
+     */
+    @SubscribeEvent
+    public static void onLootingLevel(LootingLevelEvent event) {
+        DamageSource damageSource = event.getDamageSource();
+        if (damageSource == null) {
+            return;
+        }
+        if (!(damageSource.getEntity() instanceof LivingEntity attacker)) {
+            return;
+        }
+
+        ItemStack mainHand = attacker.getMainHandItem();
+        ItemStack offHand = attacker.getOffhandItem();
+
+        if (isFireEtherTool(mainHand) || isFireEtherTool(offHand)) {
+            event.setLootingLevel(event.getLootingLevel() + 1);
+        }
+    }
+
+    private static boolean isFireEtherTool(ItemStack stack) {
+        return stack.is(ModItems.FIRE_ETHER_SWORD.get())
+                || stack.is(ModItems.FIRE_ETHER_PICKAXE.get())
+                || stack.is(ModItems.FIRE_ETHER_SHOVEL.get())
+                || stack.is(ModItems.FIRE_ETHER_AXE.get())
+                || stack.is(ModItems.PICKAXE_AXE_ITEM.get());
     }
 }

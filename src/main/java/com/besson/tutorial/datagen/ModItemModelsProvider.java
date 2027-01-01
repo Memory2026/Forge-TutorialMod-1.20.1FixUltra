@@ -21,7 +21,9 @@ public class ModItemModelsProvider extends ItemModelProvider {
     protected void registerModels() {
         basicItem(ModItems.ICE_ETHER.get());
         basicItem(ModItems.RAW_ICE_ETHER.get());
-        // basicItem(ModItems.CARDBOARD.get());
+        // 注册名里带 "/" 时 Forge 的 basicItem 不会自动补上 item/ 目录，会生成到错误的 models/material/cardboard.json
+        withExistingParent("item/" + ModItems.CARDBOARD.getId().getPath(), mcLoc("item/generated"))
+                .texture("layer0", modLoc("item/" + ModItems.CARDBOARD.getId().getPath()));
 
         basicItem(ModItems.CORN.get());
         basicItem(ModItems.STRAWBERRY.get());
@@ -45,10 +47,20 @@ public class ModItemModelsProvider extends ItemModelProvider {
 
         handheldItem(ModItems.PICKAXE_AXE_ITEM);
 
+        basicItem(ModItems.FIRE_ETHER.get());
+
+        basicItem(ModItems.ICE_ETHER_UPGRADE_SMITHING_TEMPLATE.get());
+        basicItem(ModItems.FIRE_ETHER_UPGRADE_SMITHING_TEMPLATE.get());
+
         basicItem(ModItems.ICE_ETHER_HELMET.get());
         basicItem(ModItems.ICE_ETHER_CHESTPLATE.get());
         basicItem(ModItems.ICE_ETHER_LEGGINGS.get());
         basicItem(ModItems.ICE_ETHER_BOOTS.get());
+
+        basicItem(ModItems.FIRE_ETHER_HELMET.get());
+        basicItem(ModItems.FIRE_ETHER_CHESTPLATE.get());
+        basicItem(ModItems.FIRE_ETHER_LEGGINGS.get());
+        basicItem(ModItems.FIRE_ETHER_BOOTS.get());
     }
 
     private <T extends Block> void buttonItem(RegistryObject<T> block, RegistryObject<Block> base) {

@@ -4,6 +4,7 @@ import com.besson.tutorial.block.ModBlocks;
 import com.besson.tutorial.item.ModCeativeModeTabs;
 import com.besson.tutorial.item.ModItems;
 import com.besson.tutorial.loot.ModLootModifiers;
+import com.besson.tutorial.recipe.ModRecipeSerializers;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -42,6 +43,7 @@ public class TutorialMod {
         ModBlocks.register(modEventBus);
 
         ModLootModifiers.register(modEventBus);
+        ModRecipeSerializers.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);

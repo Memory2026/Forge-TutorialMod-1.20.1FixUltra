@@ -23,9 +23,9 @@ public class ModPlacedFeatures {
         // 变量名改成了 iceEtherHolder
         Holder<ConfiguredFeature<?, ?>> iceEtherHolder = configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_ETHER_ORE_KEY);
         register(context, ICE_ETHER_ORE_PLACED_KEY, iceEtherHolder, List.of(
-                CountPlacement.of(7),
+                CountPlacement.of(20),
                 InSquarePlacement.spread(),
-                HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(80)),
+                HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(128)),
                 BiomeFilter.biome()
         ));
 
@@ -41,7 +41,7 @@ public class ModPlacedFeatures {
     }
 
     private static ResourceKey<PlacedFeature> registerKey(String name) {
-        return ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(TutorialMod.MOD_ID, name));
+        return ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, name));
     }
 
     private static void register(BootstapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> configuration, List<PlacementModifier> modifiers) {

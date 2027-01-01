@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "K": {
+      "item": "minecraft:magma_block"
+    },
+    "L": {
+      "item": "minecraft:blaze_rod"
+    },
+    "S": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "pattern": [
+    " K ",
+    " L ",
+    " S "
+  ],
+  "result": {
+    "item": "tutorial_mod:fire_ether_shovel"
+  },
+  "show_notification": true
+}

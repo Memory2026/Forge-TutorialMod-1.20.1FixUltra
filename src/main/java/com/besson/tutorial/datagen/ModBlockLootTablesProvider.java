@@ -48,6 +48,8 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
 
         this.add(ModBlocks.ANTHRACITE_ORE.get(),
                 block -> createOreDrop(ModBlocks.ANTHRACITE_ORE.get(), ModItems.ANTHRACITE.get()));
+
+        dropSelf(ModBlocks.MAGMA_BLOCK.get());
     }
 
 

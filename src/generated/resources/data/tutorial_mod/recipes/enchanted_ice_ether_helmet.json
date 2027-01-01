@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "tutorial_mod:ice_ether_helmet"
+    },
+    {
+      "item": "tutorial_mod:ice_ether_block"
+    },
+    {
+      "item": "tutorial_mod:ice_ether_block"
+    },
+    {
+      "item": "tutorial_mod:ice_ether_block"
+    },
+    {
+      "item": "tutorial_mod:ice_ether_block"
+    },
+    {
+      "item": "tutorial_mod:ice_ether_block"
+    },
+    {
+      "item": "tutorial_mod:ice_ether_block"
+    },
+    {
+      "item": "tutorial_mod:ice_ether_block"
+    },
+    {
+      "item": "tutorial_mod:ice_ether_block"
+    }
+  ],
+  "result": {
+    "item": "tutorial_mod:ice_ether_helmet",
+    "nbt": "{Damage:0,Enchantments:[{id:\"minecraft:protection\",lvl:2s},{id:\"minecraft:unbreaking\",lvl:2s},{id:\"minecraft:mending\",lvl:1s},{id:\"minecraft:thorns\",lvl:2s},{id:\"minecraft:respiration\",lvl:2s},{id:\"minecraft:aqua_affinity\",lvl:1s}]}"
+  }
+}

@@ -3,7 +3,6 @@ package com.besson.tutorial.item.custom;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
@@ -32,6 +31,12 @@ public class PickaxeAxeItem extends DiggerItem {
         return pBlockState.is(BlockTags.MINEABLE_WITH_AXE) || pBlockState.is(BlockTags.MINEABLE_WITH_PICKAXE);
     }
 
+    // Forge 的采集判定走 ItemStack 重载（DiggerItem 已重写），必须一并重写斧头方块才会掉落
+    @Override
+    public boolean isCorrectToolForDrops(ItemStack pStack, BlockState pState) {
+        return pState.is(BlockTags.MINEABLE_WITH_AXE) || pState.is(BlockTags.MINEABLE_WITH_PICKAXE);
+    }
+
     @Override
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
@@ -42,4 +47,3 @@ public class PickaxeAxeItem extends DiggerItem {
         }
     }
 }
-

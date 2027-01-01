@@ -35,7 +35,10 @@ public class ModdataGenerator {
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
-        generator.addProvider(event.includeServer(), new ModBlockTagsprovider(packOutput, lookupProvider, existingFileHelper));
+        ModBlockTagsprovider blockTagsProvider = new ModBlockTagsprovider(packOutput, lookupProvider, existingFileHelper);
+        generator.addProvider(event.includeServer(), blockTagsProvider);
+        // 物品标签依赖方块标签（例如 trimmable_armor 等），需要传入方块标签结果
+        generator.addProvider(event.includeServer(), new ModItemTagsProvider(packOutput, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));
 
         // 生成矿石生成的 JSON 文件 (这是矿石生成的关键！)
         generator.addProvider(event.includeServer(), new DatapackBuiltinEntriesProvider(packOutput,

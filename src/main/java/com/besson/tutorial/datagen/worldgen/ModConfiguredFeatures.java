@@ -27,7 +27,7 @@ public class ModConfiguredFeatures {
         List<OreConfiguration.TargetBlockState> iceEtherTarget = List.of(
                 OreConfiguration.target(stoneReplaceables, ModBlocks.ICE_ETHER_ORE.get().defaultBlockState())
         );
-        register(context, ICE_ETHER_ORE_KEY, Feature.ORE, new OreConfiguration(iceEtherTarget, 9));
+        register(context, ICE_ETHER_ORE_KEY, Feature.ORE, new OreConfiguration(iceEtherTarget, 9, 0.0f));
 
         // 3. 注册无烟煤矿石 (配置 Target)
         // 注意：这里直接使用上面定义好的 stoneReplaceables，不要再写 RuleTest 了
@@ -38,7 +38,7 @@ public class ModConfiguredFeatures {
     }
 
     public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(TutorialMod.MOD_ID, name));
+        return ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, name));
     }
 
     private static <FC extends net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration, F extends Feature<FC>> void register(BootstapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, F feature, FC configuration) {

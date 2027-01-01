@@ -3,19 +3,30 @@
 import com.besson.tutorial.TutorialMod;
 import com.besson.tutorial.block.ModBlocks;
 import com.besson.tutorial.item.ModItems;
+import com.besson.tutorial.recipe.ModRecipeSerializers;
 import com.besson.tutorial.tag.ModItemTags;
+import com.google.gson.JsonObject;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.crafting.conditions.IConditionBuilder;
 
+import javax.annotation.Nullable;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 public class ModRecipesProvider extends RecipeProvider implements IConditionBuilder {
@@ -76,79 +87,60 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 .unlockedBy("has_diamond", has(Items.DIAMOND)) // 合成书解锁条件
                 .save(pWriter); // 关键修复：用正确的参数名 pFinishedRecipeConsumer
 
-        // ===================== ICE_ETHER 盔甲配方 =====================
-        // 1. ICE_ETHER头盔配方（图案：EEE / E E）
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.ICE_ETHER_HELMET.get())
-                .pattern("EEE")
-                .pattern("E E")
-                .define('E', Ingredient.of(ModItems.ICE_ETHER.get())) // 绑定自定义ICE_ETHER物品
-                .unlockedBy("has_ice_ether", has(ModItems.ICE_ETHER.get())) // 合成书解锁条件
-                .save(pWriter); // 适配参数名consumer（避免找不到变量）
-
-        // 2. ICE_ETHER胸甲配方（图案：E E / EEE / EEE）
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.ICE_ETHER_CHESTPLATE.get())
-                .pattern("E E")
-                .pattern("EEE")
-                .pattern("EEE")
-                .define('E', Ingredient.of(ModItems.ICE_ETHER.get()))
-                .unlockedBy("has_ice_ether", has(ModItems.ICE_ETHER.get()))
-                .save(pWriter);
-
-        // 3. ICE_ETHER护腿配方（图案：EEE / E E / E E）
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.ICE_ETHER_LEGGINGS.get())
-                .pattern("EEE")
-                .pattern("E E")
-                .pattern("E E")
-                .define('E', Ingredient.of(ModItems.ICE_ETHER.get()))
-                .unlockedBy("has_ice_ether", has(ModItems.ICE_ETHER.get()))
-                .save(pWriter);
-
-        // 4. ICE_ETHER靴子配方（图案：E E / E E）
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.ICE_ETHER_BOOTS.get())
-                .pattern("E E")
-                .pattern("E E")
-                .define('E', Ingredient.of(ModItems.ICE_ETHER.get()))
-                .unlockedBy("has_ice_ether", has(ModItems.ICE_ETHER.get()))
-                .save(pWriter);
+        // ICE_ETHER 盔甲不再通过工作台合成，改为在锻造台升级获得（见 smithingUpgrade 配方）
 
         // ===================== FIRE_ETHER 工具配方 =====================
-        //镐子配方
+        //镐子配方：2 根木棍 + 2 个红石粉 + 1 个钻石
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FIRE_ETHER_PICKAXE.get())
-                        .pattern("HZH")
-                        .pattern(" M ")
-                        .pattern(" M ")
-                        .define('H', Ingredient.of(Items.REDSTONE))
-                        .define('Z', Ingredient.of(Items.DIAMOND))
-                        .define('M', Ingredient.of(Items.STICK))
-                        .unlockedBy("has_blaze_rod", has(Items.BLAZE_ROD))
-                        .save(pWriter);
+                .pattern("RDR")
+                .pattern(" S ")
+                .pattern(" S ")
+                .define('R', Ingredient.of(Items.REDSTONE))
+                .define('D', Ingredient.of(Items.DIAMOND))
+                .define('S', Ingredient.of(Items.STICK))
+                .unlockedBy("has_diamond", has(Items.DIAMOND))
+                .save(pWriter);
         //斧子配方
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FIRE_ETHER_AXE.get())
-                .pattern("HZ ")
-                .pattern("HM ")
-                .pattern(" M ")
+                .pattern("KKY")
+                .pattern("KLH")
+                .pattern("SLS")
+                .define('K', Ingredient.of(Items.MAGMA_BLOCK))
+                .define('Y', Ingredient.of(Items.LAVA_BUCKET))
                 .define('H', Ingredient.of(Items.REDSTONE))
-                .define('Z', Ingredient.of(Items.DIAMOND))
-                .define('M', Ingredient.of(Items.STICK))
+                .define('L', Ingredient.of(Items.BLAZE_ROD))
+                .define('S', Ingredient.of(Items.OBSIDIAN))
                 .unlockedBy("has_blaze_rod", has(Items.BLAZE_ROD))
                 .save(pWriter);
-        //剑
+        //锄头配方
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FIRE_ETHER_HOE.get())
+                .pattern("KKK")
+                .pattern(" L ")
+                .pattern(" S ")
+                .define('K', Ingredient.of(Items.MAGMA_BLOCK))
+                .define('L', Ingredient.of(Items.BLAZE_ROD))
+                .define('S', Ingredient.of(Items.OBSIDIAN))
+                .unlockedBy("has_blaze_rod", has(Items.BLAZE_ROD))
+                .save(pWriter);
+        //铲子配方
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FIRE_ETHER_SHOVEL.get())
+                .pattern(" K ")
+                .pattern(" L ")
+                .pattern(" S ")
+                .define('K', Ingredient.of(Items.MAGMA_BLOCK))
+                .define('L', Ingredient.of(Items.BLAZE_ROD))
+                .define('S', Ingredient.of(Items.OBSIDIAN))
+                .unlockedBy("has_blaze_rod", has(Items.BLAZE_ROD))
+                .save(pWriter);
+        //剑：1 根木棍 + 1 个红石粉 + 1 个钻石
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FIRE_ETHER_SWORD.get())
-                .pattern(" H ")
-                .pattern(" Z ")
-                .pattern(" M ")
-                .define('H', Ingredient.of(Items.REDSTONE))
-                .define('Z', Ingredient.of(Items.DIAMOND))
-                .define('M', Ingredient.of(Items.STICK))
-                .unlockedBy("has_blaze_rod", has(Items.BLAZE_ROD))
-                .save(pWriter);
-
-        //原锭配方
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ICE_ETHER.get())
-                .pattern("TQ ")
-                .define('Q', Ingredient.of(Items.LAPIS_LAZULI))
-                .define('T', Ingredient.of(Items.IRON_INGOT))
-                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .pattern("  D")
+                .pattern(" R ")
+                .pattern("S  ")
+                .define('D', Ingredient.of(Items.DIAMOND))
+                .define('R', Ingredient.of(Items.REDSTONE))
+                .define('S', Ingredient.of(Items.STICK))
+                .unlockedBy("has_diamond", has(Items.DIAMOND))
                 .save(pWriter);
 
         // ===================== ICE_ETHER 建筑方块配方 =====================
@@ -236,16 +228,188 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 .unlockedBy("has_ice_ether", has(ModItems.ICE_ETHER.get()))
                 .save(pWriter);
 
-// 3. 原始冰以太块（对应第三张图：3x3全放ICE_ETHER物品，合成1个块）
+// 3. 原始冰以太块（3x3全放 RAW_ICE_ETHER 物品，合成1个块）
 // （匹配原版“9个物品合成1个方块”的逻辑，比如铁块=9个铁锭）
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_ICE_ETHER_BLOCK.get(), 1)
-                .pattern("EEE")  // 第1行：全满=ICE_ETHER物品
-                .pattern("EEE")  // 第2行：全满=ICE_ETHER物品
-                .pattern("EEE")  // 第3行：全满=ICE_ETHER物品
-                .define('E', Ingredient.of(ModBlocks.ICE_ETHER_BLOCK.get())) // 材料：9个ICE_ETHER物品
-                .unlockedBy("has_ice_ether", has(ModBlocks.ICE_ETHER_BLOCK.get()))
+                .pattern("EEE")
+                .pattern("EEE")
+                .pattern("EEE")
+                .define('E', Ingredient.of(ModItems.RAW_ICE_ETHER.get()))
+                .unlockedBy("has_raw_ice_ether", has(ModItems.RAW_ICE_ETHER.get()))
                 .save(pWriter);
 
+        // 原始冰以太块分解回 9 个原始冰以太
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.RAW_ICE_ETHER.get(), 9)
+                .requires(ModBlocks.RAW_ICE_ETHER_BLOCK.get())
+                .unlockedBy(getHasName(ModBlocks.RAW_ICE_ETHER_BLOCK.get()), has(ModBlocks.RAW_ICE_ETHER_BLOCK.get()))
+                .save(pWriter);
+
+        // ===================== 锻造模板与锻造台升级配方 =====================
+        // fire_ether：8 个红石 + 1 个金锭
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FIRE_ETHER.get())
+                .pattern("RRR")
+                .pattern("RGR")
+                .pattern("RRR")
+                .define('R', Ingredient.of(Items.REDSTONE))
+                .define('G', Ingredient.of(Items.GOLD_INGOT))
+                .unlockedBy("has_redstone", has(Items.REDSTONE))
+                .save(pWriter);
+
+        // 冰以太升级锻造模板：1 个冰以太块 + 4 个金锭 + 4 个钻石
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ICE_ETHER_UPGRADE_SMITHING_TEMPLATE.get())
+                .pattern("GDG")
+                .pattern("DED")
+                .pattern("GDG")
+                .define('G', Ingredient.of(Items.GOLD_INGOT))
+                .define('D', Ingredient.of(Items.DIAMOND))
+                .define('E', Ingredient.of(ModBlocks.ICE_ETHER_BLOCK.get()))
+                .unlockedBy("has_ice_ether_block", has(ModBlocks.ICE_ETHER_BLOCK.get()))
+                .save(pWriter);
+
+        // 火焰冰以太升级锻造模板：模板栏放 ice_ether + 底材放冰以太模板 + 添加 fire_ether
+        SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(ModItems.ICE_ETHER.get()),
+                        Ingredient.of(ModItems.ICE_ETHER_UPGRADE_SMITHING_TEMPLATE.get()),
+                        Ingredient.of(ModItems.FIRE_ETHER.get()),
+                        RecipeCategory.MISC, ModItems.FIRE_ETHER_UPGRADE_SMITHING_TEMPLATE.get())
+                .unlocks("has_fire_ether", has(ModItems.FIRE_ETHER.get()))
+                .save(pWriter, ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, "fire_ether_upgrade_smithing_template_smithing"));
+
+        // 铁套 + 钻石 -> 钻石套（不需要模板，模板栏留空）
+        smithingUpgrade(pWriter, Ingredient.EMPTY, Items.IRON_HELMET, Items.DIAMOND, Items.DIAMOND_HELMET, "diamond_helmet_from_iron_smithing");
+        smithingUpgrade(pWriter, Ingredient.EMPTY, Items.IRON_CHESTPLATE, Items.DIAMOND, Items.DIAMOND_CHESTPLATE, "diamond_chestplate_from_iron_smithing");
+        smithingUpgrade(pWriter, Ingredient.EMPTY, Items.IRON_LEGGINGS, Items.DIAMOND, Items.DIAMOND_LEGGINGS, "diamond_leggings_from_iron_smithing");
+        smithingUpgrade(pWriter, Ingredient.EMPTY, Items.IRON_BOOTS, Items.DIAMOND, Items.DIAMOND_BOOTS, "diamond_boots_from_iron_smithing");
+
+        // 钻石套 + 冰以太升级模板 + ice_ether -> 冰以太套
+        Ingredient iceTemplate = Ingredient.of(ModItems.ICE_ETHER_UPGRADE_SMITHING_TEMPLATE.get());
+        smithingUpgrade(pWriter, iceTemplate, Items.DIAMOND_HELMET, ModItems.ICE_ETHER.get(), ModItems.ICE_ETHER_HELMET.get(), "ice_ether_helmet_smithing");
+        smithingUpgrade(pWriter, iceTemplate, Items.DIAMOND_CHESTPLATE, ModItems.ICE_ETHER.get(), ModItems.ICE_ETHER_CHESTPLATE.get(), "ice_ether_chestplate_smithing");
+        smithingUpgrade(pWriter, iceTemplate, Items.DIAMOND_LEGGINGS, ModItems.ICE_ETHER.get(), ModItems.ICE_ETHER_LEGGINGS.get(), "ice_ether_leggings_smithing");
+        smithingUpgrade(pWriter, iceTemplate, Items.DIAMOND_BOOTS, ModItems.ICE_ETHER.get(), ModItems.ICE_ETHER_BOOTS.get(), "ice_ether_boots_smithing");
+
+        // 冰以太套 + 火焰冰以太升级模板 + fire_ether -> 火焰冰以太套（底材已附魔时升级为满级附魔，未附魔则产物也无附魔）
+        Ingredient fireTemplate = Ingredient.of(ModItems.FIRE_ETHER_UPGRADE_SMITHING_TEMPLATE.get());
+        fireEtherSmithingUpgrade(pWriter, fireTemplate, ModItems.ICE_ETHER_HELMET.get(), ModItems.FIRE_ETHER.get(), ModItems.FIRE_ETHER_HELMET.get(), "fire_ether_helmet_smithing");
+        fireEtherSmithingUpgrade(pWriter, fireTemplate, ModItems.ICE_ETHER_CHESTPLATE.get(), ModItems.FIRE_ETHER.get(), ModItems.FIRE_ETHER_CHESTPLATE.get(), "fire_ether_chestplate_smithing");
+        fireEtherSmithingUpgrade(pWriter, fireTemplate, ModItems.ICE_ETHER_LEGGINGS.get(), ModItems.FIRE_ETHER.get(), ModItems.FIRE_ETHER_LEGGINGS.get(), "fire_ether_leggings_smithing");
+        fireEtherSmithingUpgrade(pWriter, fireTemplate, ModItems.ICE_ETHER_BOOTS.get(), ModItems.FIRE_ETHER.get(), ModItems.FIRE_ETHER_BOOTS.get(), "fire_ether_boots_smithing");
+
+        // ===================== 半满级附魔冰以太套配方 =====================
+        // 材料：1 件冰以太盔甲 + 8 个冰以太块（正好填满 3x3 工作台，无序摆放即可）
+        // 产物：带半满级附魔的同一件冰以太盔甲（附魔等级 = 原版满级的一半，奇数满级向上取整）
+        Map<Enchantment, Integer> helmetEnchants = halfMaxBaseEnchantments();
+        helmetEnchants.put(Enchantments.RESPIRATION, 2);   // 满级 III -> II（水下呼吸）
+        helmetEnchants.put(Enchantments.AQUA_AFFINITY, 1); // 满级 I  -> I （水下速掘）
+        enchantedIceEtherArmor(pWriter, ModItems.ICE_ETHER_HELMET.get(), helmetEnchants, "enchanted_ice_ether_helmet");
+
+        enchantedIceEtherArmor(pWriter, ModItems.ICE_ETHER_CHESTPLATE.get(), halfMaxBaseEnchantments(), "enchanted_ice_ether_chestplate");
+
+        Map<Enchantment, Integer> leggingsEnchants = halfMaxBaseEnchantments();
+        leggingsEnchants.put(Enchantments.SWIFT_SNEAK, 2); // 满级 III -> II（迅捷潜行）
+        enchantedIceEtherArmor(pWriter, ModItems.ICE_ETHER_LEGGINGS.get(), leggingsEnchants, "enchanted_ice_ether_leggings");
+
+        Map<Enchantment, Integer> bootsEnchants = halfMaxBaseEnchantments();
+        bootsEnchants.put(Enchantments.FALL_PROTECTION, 2); // 满级 IV  -> II（摔落缓冲）
+        bootsEnchants.put(Enchantments.DEPTH_STRIDER, 2);   // 满级 III -> II（深海探索者）
+        bootsEnchants.put(Enchantments.SOUL_SPEED, 2);      // 满级 III -> II（灵魂疾步）
+        enchantedIceEtherArmor(pWriter, ModItems.ICE_ETHER_BOOTS.get(), bootsEnchants, "enchanted_ice_ether_boots");
+
+    }
+
+    private static void smithingUpgrade(Consumer<FinishedRecipe> pWriter, Ingredient pTemplate, ItemLike pBase, ItemLike pAddition, Item pResult, String pName) {
+        SmithingTransformRecipeBuilder.smithing(pTemplate, Ingredient.of(pBase), Ingredient.of(pAddition), RecipeCategory.COMBAT, pResult)
+                .unlocks("has_addition", has(pAddition))
+                .save(pWriter, ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, pName));
+    }
+
+    // 火焰冰以太套专用：配方类型改为自定义序列化器，底材已附魔时在 assemble 中把附魔替换为满级附魔
+    private static void fireEtherSmithingUpgrade(Consumer<FinishedRecipe> pWriter, Ingredient pTemplate, ItemLike pBase, ItemLike pAddition, Item pResult, String pName) {
+        SmithingTransformRecipeBuilder.smithing(pTemplate, Ingredient.of(pBase), Ingredient.of(pAddition), RecipeCategory.COMBAT, pResult)
+                .unlocks("has_fire_ether", has(pAddition))
+                .save(finished -> pWriter.accept(new FinishedRecipe() {
+                    @Override
+                    public void serializeRecipeData(JsonObject pJson) {
+                        finished.serializeRecipeData(pJson);
+                    }
+
+                    @Override
+                    public ResourceLocation getId() {
+                        return finished.getId();
+                    }
+
+                    @Override
+                    public RecipeSerializer<?> getType() {
+                        return ModRecipeSerializers.FIRE_ETHER_SMITHING.get();
+                    }
+
+                    @Nullable
+                    @Override
+                    public JsonObject serializeAdvancement() {
+                        return finished.serializeAdvancement();
+                    }
+
+                    @Nullable
+                    @Override
+                    public ResourceLocation getAdvancementId() {
+                        return finished.getAdvancementId();
+                    }
+                }), ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, pName));
+    }
+
+    // 四件套通用的半满级附魔：
+    // 保护 IV -> II、耐久 III -> II、经验修补 I -> I、荆棘 III -> II
+    private static Map<Enchantment, Integer> halfMaxBaseEnchantments() {
+        Map<Enchantment, Integer> map = new LinkedHashMap<>();
+        map.put(Enchantments.ALL_DAMAGE_PROTECTION, 2);
+        map.put(Enchantments.UNBREAKING, 2);
+        map.put(Enchantments.MENDING, 1);
+        map.put(Enchantments.THORNS, 2);
+        return map;
+    }
+
+    // 生成 1 件盔甲 + 8 个冰以太块 -> 带附魔 NBT 的同件盔甲的无序配方（Forge 支持配方结果中的 nbt 字段）
+    private static void enchantedIceEtherArmor(Consumer<FinishedRecipe> pWriter, Item pArmor, Map<Enchantment, Integer> pEnchantments, String pName) {
+        ItemStack enchanted = new ItemStack(pArmor);
+        EnchantmentHelper.setEnchantments(pEnchantments, enchanted);
+        CompoundTag tag = enchanted.getTag();
+        String nbt = tag == null ? null : tag.toString();
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, pArmor)
+                .requires(pArmor)
+                .requires(ModBlocks.ICE_ETHER_BLOCK.get(), 8)
+                .unlockedBy("has_ice_ether_block", has(ModBlocks.ICE_ETHER_BLOCK.get()))
+                .save(finished -> pWriter.accept(new FinishedRecipe() {
+                    @Override
+                    public void serializeRecipeData(JsonObject pJson) {
+                        finished.serializeRecipeData(pJson);
+                        if (nbt != null) {
+                            pJson.getAsJsonObject("result").addProperty("nbt", nbt);
+                        }
+                    }
+
+                    @Override
+                    public ResourceLocation getId() {
+                        return finished.getId();
+                    }
+
+                    @Override
+                    public RecipeSerializer<?> getType() {
+                        return finished.getType();
+                    }
+
+                    @Nullable
+                    @Override
+                    public JsonObject serializeAdvancement() {
+                        return finished.serializeAdvancement();
+                    }
+
+                    @Nullable
+                    @Override
+                    public ResourceLocation getAdvancementId() {
+                        return finished.getAdvancementId();
+                    }
+                }), ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, pName));
     }
 
     protected static void oreSmelting(Consumer<FinishedRecipe> pFinishedRecipeConsumer, List<ItemLike> pIngredients, RecipeCategory pCategory, ItemLike pResult, float pExperience, int pCookingTIme, String pGroup) {
@@ -263,7 +427,7 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                     .unlockedBy(getHasName(itemlike), has(itemlike))
                     // 关键修复点：使用动态命名。getItemName(pResult) 会拿到 ice_ether，pRecipeName 是后缀，getItemName(itemlike) 是原料名
                     // 这样就会生成类似：ice_ether_from_smelting_raw_ice_ether.json 这样唯一的文件名
-                    .save(pFinishedRecipeConsumer, new ResourceLocation(TutorialMod.MOD_ID, getItemName(pResult) + pRecipeName + "_" + getItemName(itemlike)));
+                    .save(pFinishedRecipeConsumer, ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, getItemName(pResult) + pRecipeName + "_" + getItemName(itemlike)));
         }
     }
 }

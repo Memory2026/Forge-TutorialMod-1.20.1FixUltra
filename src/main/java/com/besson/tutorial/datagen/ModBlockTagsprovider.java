@@ -22,7 +22,8 @@ public class ModBlockTagsprovider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.ICE_ETHER_BLOCK.get())
                 .add(ModBlocks.ICE_ETHER_ORE.get())
-                .add(ModBlocks.ANTHRACITE_ORE.get());
+                .add(ModBlocks.ANTHRACITE_ORE.get())
+                .add(ModBlocks.MAGMA_BLOCK.get());
 
         tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(ModBlocks.ICE_ETHER_ORE.get())
@@ -30,6 +31,7 @@ public class ModBlockTagsprovider extends BlockTagsProvider {
 
         tag(ModBlockTags.ORE_TAGS)
                 .add(ModBlocks.ICE_ETHER_ORE.get())
+                .add(ModBlocks.ANTHRACITE_ORE.get())
                 .addTag(BlockTags.COAL_ORES)
                 .addTag(BlockTags.IRON_ORES)
                 .addTag(BlockTags.GOLD_ORES)

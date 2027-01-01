@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AA",
+    " B"
+  ],
+  "key": {
+    "A": {
+      "item": "tutorial_mod:corn"
+    },
+    "B": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "tutorial_mod:material/cardboard"
+  },
+  "show_notification": true
+}
